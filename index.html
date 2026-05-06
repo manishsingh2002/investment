@@ -1,0 +1,1380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Complete Investor — Scenario-Based Masterclass</title>
+<link href="https://fonts.googleapis.com/css2?family=Clash+Display:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&family=IBM+Plex+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=Barlow:wght@300;400;500;600;700;800;900&family=IBM+Plex+Mono:wght@300;400;500&display=swap');
+
+:root {
+  --ink: #f5efe0;
+  --ink2: #c4b99a;
+  --ink3: #8a7d66;
+  --bg: #0e0b07;
+  --bg2: #130f0a;
+  --surface: #1a1410;
+  --card: #201a12;
+  --card2: #261f16;
+  --border: #362d1f;
+  --border2: #4a3e2a;
+  --gold: #d4a017;
+  --gold2: #b8860b;
+  --gold-glow: rgba(212,160,23,0.3);
+  --crimson: #c0392b;
+  --emerald: #1a8c5a;
+  --emerald2: #0d6b44;
+  --sky: #2980b9;
+  --amber: #e67e22;
+  --lavender: #8e44ad;
+  --teal: #16a085;
+}
+
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: 'Barlow', sans-serif;
+  font-size: 15px;
+  line-height: 1.7;
+  overflow-x: hidden;
+}
+
+/* Paper texture overlay */
+body::before {
+  content: '';
+  position: fixed; inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='400' height='400' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+  pointer-events: none; z-index: 0; opacity: 0.6;
+}
+
+/* ── HERO ── */
+.hero {
+  min-height: 100vh;
+  display: flex; flex-direction: column;
+  justify-content: center;
+  padding: 80px 72px;
+  position: relative; z-index: 1;
+  border-bottom: 1px solid var(--border);
+  overflow: hidden;
+}
+
+.hero::after {
+  content: '';
+  position: absolute; right: -100px; top: -100px;
+  width: 600px; height: 600px;
+  background: radial-gradient(circle, rgba(212,160,23,0.06) 0%, transparent 65%);
+  pointer-events: none;
+}
+
+.hero-vol {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 10px; letter-spacing: 0.35em;
+  text-transform: uppercase; color: var(--gold);
+  margin-bottom: 28px;
+  display: flex; align-items: center; gap: 14px;
+  opacity: 0; animation: rise 0.8s 0.1s ease forwards;
+}
+.hero-vol::before {
+  content: 'VOL. V';
+  background: var(--gold);
+  color: var(--bg);
+  padding: 3px 10px;
+  font-weight: 600;
+}
+
+.hero-h1 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(56px, 9vw, 120px);
+  font-weight: 300;
+  line-height: 0.92;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  max-width: 900px;
+  opacity: 0; animation: rise 0.8s 0.2s ease forwards;
+}
+.hero-h1 em {
+  font-style: italic;
+  color: var(--gold);
+}
+.hero-h1 strong {
+  font-weight: 700;
+  -webkit-text-stroke: 1px var(--ink);
+  color: transparent;
+}
+
+.hero-deck {
+  margin-top: 32px;
+  font-size: 16px; color: var(--ink3);
+  max-width: 600px; line-height: 1.7;
+  font-weight: 300;
+  opacity: 0; animation: rise 0.8s 0.35s ease forwards;
+}
+
+.hero-modules {
+  display: flex; gap: 32px; margin-top: 64px;
+  flex-wrap: wrap;
+  opacity: 0; animation: rise 0.8s 0.5s ease forwards;
+}
+.hm {
+  border-left: 2px solid var(--gold);
+  padding: 4px 0 4px 16px;
+}
+.hm-n {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 32px; font-weight: 600;
+  color: var(--gold); line-height: 1;
+}
+.hm-l {
+  font-size: 10px; color: var(--ink3);
+  text-transform: uppercase; letter-spacing: 0.12em;
+  font-family: 'IBM Plex Mono', monospace;
+}
+
+/* ── CHAPTER HEADERS ── */
+.ch {
+  padding: 100px 72px;
+  position: relative; z-index: 1;
+  border-bottom: 1px solid var(--border);
+}
+.ch:nth-child(even) { background: var(--bg2); }
+
+.ch-tag {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 10px; letter-spacing: 0.25em;
+  text-transform: uppercase; color: var(--gold);
+  border: 1px solid rgba(212,160,23,0.3);
+  padding: 5px 14px; border-radius: 2px;
+  margin-bottom: 24px;
+}
+
+.ch-h {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(36px, 6vw, 72px);
+  font-weight: 300; line-height: 1.0;
+  letter-spacing: -0.01em;
+  color: var(--ink); margin-bottom: 16px;
+}
+.ch-h em { font-style: italic; color: var(--gold); }
+.ch-h strong { font-weight: 700; }
+
+.ch-lead {
+  font-size: 16px; color: var(--ink2);
+  max-width: 680px; line-height: 1.75;
+  font-weight: 300; margin-bottom: 56px;
+}
+
+/* ── SCENARIO CARDS ── */
+.scenario {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  overflow: hidden;
+  margin-bottom: 28px;
+  transition: box-shadow 0.3s;
+}
+.scenario:hover {
+  box-shadow: 0 0 0 1px var(--border2), 0 24px 48px rgba(0,0,0,0.5);
+}
+
+.sc-header {
+  padding: 24px 28px;
+  background: var(--card2);
+  border-bottom: 1px solid var(--border);
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: start;
+  gap: 20px;
+  cursor: pointer;
+}
+.sc-num {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 42px; font-weight: 600;
+  color: var(--gold); line-height: 1;
+  opacity: 0.5; min-width: 52px;
+}
+.sc-title-wrap {}
+.sc-eyebrow {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 9px; letter-spacing: 0.25em;
+  text-transform: uppercase; color: var(--gold);
+  margin-bottom: 4px;
+}
+.sc-title {
+  font-size: 18px; font-weight: 700;
+  color: var(--ink); line-height: 1.25;
+}
+.sc-sub { font-size: 13px; color: var(--ink3); margin-top: 3px; }
+.sc-tags { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px; }
+.sc-chevron {
+  font-size: 11px; color: var(--ink3);
+  transition: transform 0.3s; margin-top: 4px;
+}
+.scenario.open .sc-chevron { transform: rotate(180deg); }
+
+.sc-body {
+  display: none;
+  padding: 32px 28px;
+}
+.scenario.open .sc-body { display: block; }
+
+/* ── SCENARIO STAGES ── */
+.stage {
+  border-left: 2px solid var(--border2);
+  padding: 0 0 32px 28px;
+  margin-left: 12px;
+  position: relative;
+}
+.stage:last-child { border-left-color: transparent; padding-bottom: 0; }
+.stage::before {
+  content: '';
+  position: absolute; left: -7px; top: 4px;
+  width: 12px; height: 12px;
+  border-radius: 50%;
+  background: var(--gold);
+  box-shadow: 0 0 12px var(--gold-glow);
+}
+.stage-label {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 10px; letter-spacing: 0.2em;
+  text-transform: uppercase; color: var(--gold);
+  margin-bottom: 6px;
+}
+.stage h4 {
+  font-size: 16px; font-weight: 700;
+  color: var(--ink); margin-bottom: 8px;
+}
+.stage p { font-size: 14px; color: var(--ink2); line-height: 1.7; }
+
+/* ── DECISION BOX ── */
+.decision-box {
+  background: rgba(212,160,23,0.05);
+  border: 1px solid rgba(212,160,23,0.2);
+  border-radius: 6px;
+  padding: 20px 24px;
+  margin: 16px 0;
+}
+.db-header {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 10px; letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--gold); margin-bottom: 10px;
+  display: flex; align-items: center; gap: 8px;
+}
+.db-header::before { content: '◆'; font-size: 8px; }
+.decision-box p { font-size: 13px; color: var(--ink2); }
+
+.wrong-box {
+  background: rgba(192,57,43,0.06);
+  border: 1px solid rgba(192,57,43,0.2);
+  border-radius: 6px;
+  padding: 20px 24px;
+  margin: 16px 0;
+}
+.wb-header {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 10px; letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--crimson); margin-bottom: 10px;
+}
+
+.right-box {
+  background: rgba(26,140,90,0.06);
+  border: 1px solid rgba(26,140,90,0.2);
+  border-radius: 6px;
+  padding: 20px 24px;
+  margin: 16px 0;
+}
+.rb-header {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 10px; letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--emerald); margin-bottom: 10px;
+}
+
+/* ── RESULT STRIP ── */
+.result-strip {
+  display: flex; align-items: center; gap: 16px;
+  padding: 16px 20px;
+  border-radius: 4px;
+  margin: 16px 0;
+  font-size: 14px;
+}
+.rs-green {
+  background: rgba(26,140,90,0.08);
+  border: 1px solid rgba(26,140,90,0.25);
+  color: #4ecb71;
+}
+.rs-red {
+  background: rgba(192,57,43,0.08);
+  border: 1px solid rgba(192,57,43,0.25);
+  color: #e05a5a;
+}
+.rs-amber {
+  background: rgba(230,126,34,0.08);
+  border: 1px solid rgba(230,126,34,0.25);
+  color: var(--amber);
+}
+.rs-icon { font-size: 20px; }
+.rs-val {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 28px; font-weight: 700;
+  line-height: 1;
+}
+.rs-lbl { font-size: 12px; opacity: 0.7; }
+
+/* ── LAYOUT ── */
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+.grid-3 { display: grid; grid-template-columns: repeat(3,1fr); gap: 20px; }
+
+/* ── CARDS ── */
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 6px; padding: 24px;
+  transition: border-color 0.2s;
+}
+.card:hover { border-color: var(--border2); }
+.card-label {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 9px; letter-spacing: 0.25em;
+  text-transform: uppercase; color: var(--gold);
+  margin-bottom: 10px;
+}
+.card h3 { font-size: 16px; font-weight: 700; color: var(--ink); margin-bottom: 8px; }
+.card p { font-size: 13px; color: var(--ink2); line-height: 1.65; }
+
+/* ── TAGS ── */
+.tag {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 9px; text-transform: uppercase;
+  letter-spacing: 0.08em; padding: 3px 9px;
+  border-radius: 2px; font-weight: 500;
+}
+.tg { background: rgba(26,140,90,0.12); color: #4ecb71; }
+.tr { background: rgba(192,57,43,0.12); color: #e05a5a; }
+.ta { background: rgba(230,126,34,0.12); color: var(--amber); }
+.tb { background: rgba(41,128,185,0.12); color: #5dade2; }
+.tl { background: rgba(142,68,173,0.12); color: #a569bd; }
+.tk { background: rgba(212,160,23,0.12); color: var(--gold); }
+
+/* ── BIAS TABLE ── */
+.bias-row {
+  display: grid; grid-template-columns: 1fr 2fr 1fr;
+  gap: 16px; padding: 14px 18px;
+  border-bottom: 1px solid rgba(54,45,31,0.5);
+  font-size: 13px;
+  transition: background 0.15s;
+}
+.bias-row:hover { background: rgba(212,160,23,0.03); }
+.bias-name { font-weight: 600; color: var(--ink); }
+.bias-desc { color: var(--ink2); line-height: 1.5; }
+.bias-fix { color: var(--ink3); font-style: italic; font-size: 12px; }
+
+/* ── PORTFOLIO BUILDER ── */
+.pf-row {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr 1fr;
+  gap: 12px; padding: 12px 16px;
+  border-bottom: 1px solid var(--border);
+  align-items: center;
+}
+.pf-head { background: var(--card2); font-family: 'IBM Plex Mono', monospace; font-size: 10px; color: var(--ink3); text-transform: uppercase; letter-spacing: 0.1em; }
+.pf-name { font-weight: 600; color: var(--ink); }
+.pf-sector { font-size: 11px; color: var(--ink3); margin-top: 2px; }
+.pf-num { font-family: 'IBM Plex Mono', monospace; font-size: 13px; text-align: right; }
+
+/* ── TIMELINE ── */
+.timeline { position: relative; padding-left: 32px; }
+.timeline::before {
+  content: ''; position: absolute;
+  left: 8px; top: 12px; bottom: 12px; width: 2px;
+  background: linear-gradient(180deg, var(--gold), transparent);
+}
+.tl-item { position: relative; margin-bottom: 32px; }
+.tl-item::before {
+  content: ''; position: absolute;
+  left: -26px; top: 6px;
+  width: 10px; height: 10px;
+  background: var(--gold); border-radius: 50%;
+  box-shadow: 0 0 10px var(--gold-glow);
+}
+.tl-date {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 10px; color: var(--gold);
+  letter-spacing: 0.2em; text-transform: uppercase;
+  margin-bottom: 4px;
+}
+.tl-item h4 { font-size: 15px; font-weight: 700; color: var(--ink); margin-bottom: 6px; }
+.tl-item p { font-size: 13px; color: var(--ink2); line-height: 1.6; }
+
+/* ── MATH BOX ── */
+.math-box {
+  background: var(--card2);
+  border: 1px solid var(--border);
+  border-radius: 4px; padding: 20px 24px;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 13px; color: var(--gold);
+  line-height: 2; margin: 16px 0;
+}
+.math-box .comment { color: var(--ink3); font-style: normal; }
+
+/* ── CALLOUT ── */
+.callout {
+  border-left: 2px solid var(--gold);
+  background: rgba(212,160,23,0.04);
+  padding: 14px 18px; border-radius: 0 4px 4px 0;
+  font-size: 13px; color: var(--ink2); margin: 16px 0;
+}
+.callout strong {
+  display: block; font-family: 'IBM Plex Mono', monospace;
+  font-size: 9px; letter-spacing: 0.2em;
+  text-transform: uppercase; color: var(--gold); margin-bottom: 5px;
+}
+.callout.red { border-color: var(--crimson); background: rgba(192,57,43,0.04); }
+.callout.red strong { color: var(--crimson); }
+.callout.green { border-color: var(--emerald); background: rgba(26,140,90,0.04); }
+.callout.green strong { color: var(--emerald); }
+.callout.amber { border-color: var(--amber); background: rgba(230,126,34,0.04); }
+.callout.amber strong { color: var(--amber); }
+
+/* ── SVG CHART ── */
+.chart-box {
+  background: var(--card2);
+  border: 1px solid var(--border);
+  border-radius: 6px; padding: 20px;
+  margin: 16px 0;
+}
+.chart-box-title {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 10px; letter-spacing: 0.15em;
+  text-transform: uppercase; color: var(--ink3);
+  margin-bottom: 12px;
+}
+
+/* ── LESSON BOX ── */
+.lesson {
+  background: var(--surface);
+  border: 1px solid var(--border2);
+  border-radius: 6px; padding: 24px 28px;
+  margin: 24px 0;
+  position: relative; overflow: hidden;
+}
+.lesson::before {
+  content: 'LESSON';
+  position: absolute; right: -10px; top: -8px;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 72px; font-weight: 700;
+  color: rgba(212,160,23,0.04);
+  pointer-events: none; line-height: 1;
+}
+.lesson-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 22px; font-weight: 600;
+  color: var(--gold); margin-bottom: 10px;
+}
+.lesson p { font-size: 14px; color: var(--ink2); line-height: 1.7; }
+
+/* ── RULE ── */
+.rule {
+  padding: 14px 18px;
+  border-radius: 4px;
+  font-size: 13px;
+  margin: 10px 0;
+  display: flex; align-items: flex-start; gap: 12px;
+}
+.rule-g { background: rgba(26,140,90,0.07); border: 1px solid rgba(26,140,90,0.2); }
+.rule-r { background: rgba(192,57,43,0.07); border: 1px solid rgba(192,57,43,0.2); }
+.rule-icon { font-size: 16px; flex-shrink: 0; }
+
+/* Animations */
+@keyframes rise {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.reveal {
+  opacity: 0; transform: translateY(24px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+.reveal.visible { opacity: 1; transform: translateY(0); }
+
+/* Responsive */
+@media(max-width: 768px) {
+  .hero, .ch { padding: 48px 20px; }
+  .grid-2, .grid-3 { grid-template-columns: 1fr; }
+  .pf-row { grid-template-columns: 1fr 1fr; }
+  .sc-header { grid-template-columns: 1fr auto; }
+  .sc-num { display: none; }
+  .hero-h1 { font-size: 44px; }
+}
+
+hr { border: none; border-top: 1px solid var(--border); margin: 40px 0; }
+
+footer {
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+  padding: 60px 72px;
+  text-align: center;
+}
+footer h3 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 40px; font-weight: 300;
+  color: var(--gold); margin-bottom: 12px;
+}
+footer p { font-size: 13px; color: var(--ink3); max-width: 480px; margin: 0 auto; }
+</style>
+</head>
+<body>
+
+<!-- ══════════════════════════════════════════════════
+     HERO
+══════════════════════════════════════════════════ -->
+<section class="hero">
+  <div class="hero-vol">The Complete Investor · Volume V · Scenario-Based Masterclass</div>
+  <h1 class="hero-h1">What They Never<br>Teach You.<br><em>Until Now.</em></h1>
+  <p class="hero-deck">This is the final layer of your investing education — the parts that separate profitable investors from the rest. Taught entirely through real scenarios, hard decisions, and uncomfortable truths about money and markets.</p>
+  <div class="hero-modules">
+    <div class="hm"><div class="hm-n">9</div><div class="hm-l">Advanced Modules</div></div>
+    <div class="hm"><div class="hm-n">27</div><div class="hm-l">Real Scenarios</div></div>
+    <div class="hm"><div class="hm-n">∅</div><div class="hm-l">Fluff. Zero.</div></div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════
+     MODULE 1 — BEHAVIOURAL FINANCE
+══════════════════════════════════════════════════ -->
+<section class="ch" id="m1">
+  <div class="ch-tag">Module 01</div>
+  <h2 class="ch-h">The Enemy<br>Is <em>You</em></h2>
+  <p class="ch-lead">Behavioural finance is the study of how psychological biases destroy rational decision-making in markets. Your IQ doesn't matter here — even Nobel laureates have blown up their portfolios due to these biases. You must know them to defeat them.</p>
+
+  <!-- Scenario 1 -->
+  <div class="scenario reveal" id="s1">
+    <div class="sc-header" onclick="toggleSc('s1')">
+      <div class="sc-num">01</div>
+      <div class="sc-title-wrap">
+        <div class="sc-eyebrow">Scenario · Loss Aversion</div>
+        <div class="sc-title">You bought Paytm at ₹1,800 after the IPO. It's now ₹650. What do you do?</div>
+        <div class="sc-sub">The most common wealth-destroying mistake in Indian retail investing</div>
+        <div class="sc-tags">
+          <span class="tag tr">Loss Aversion</span>
+          <span class="tag ta">Anchoring</span>
+          <span class="tag tk">Real Scenario</span>
+        </div>
+      </div>
+      <div class="sc-chevron">▼</div>
+    </div>
+    <div class="sc-body">
+      <div class="stage">
+        <div class="stage-label">The Setup — November 2021</div>
+        <h4>You invest ₹1,80,000 in Paytm at ₹1,800 per share (100 shares). The IPO hype is everywhere. Every financial influencer says "India's digital future." You feel smart.</h4>
+        <p>Paytm lists at ₹1,560 — already a 13% loss on day 1. But you hold. "It'll come back," you tell yourself. This thought is the beginning of the trap.</p>
+      </div>
+
+      <div class="stage">
+        <div class="stage-label">3 Months Later — ₹900</div>
+        <h4>Paytm drops to ₹900. Your ₹1,80,000 is now ₹90,000. You've lost ₹90,000.</h4>
+        <p>You have two reactions — and one of them will define whether you become a great investor or a perpetual loser.</p>
+
+        <div class="wrong-box">
+          <div class="wb-header">❌ What Most People Do (Wrong)</div>
+          <p style="font-size:13px;color:#c4b99a;line-height:1.7;">"I can't sell at this price — I'll wait until it comes back to ₹1,800 so I can just break even." This is called <strong>anchoring bias</strong> — your brain is anchored to the price you paid, not the current reality of the business. You are now married to a price, not a business. You will hold this for 3 years waiting for a recovery that may never come while better opportunities pass you by.</p>
+        </div>
+
+        <div class="right-box">
+          <div class="rb-header">✓ What the Smart Investor Does</div>
+          <p style="font-size:13px;color:#c4b99a;line-height:1.7;">Ask one question: <strong>"If I had ₹90,000 in cash right now and no Paytm position, would I buy Paytm at ₹900?"</strong> If the answer is no — sell immediately and move to something better. The price you paid is irrelevant. It's a sunk cost. The market doesn't care what you paid. Your ₹90,000 can compound elsewhere.</p>
+        </div>
+      </div>
+
+      <div class="stage">
+        <div class="stage-label">6 Months Later — ₹650</div>
+        <h4>Paytm is now ₹650. Your investment is worth ₹65,000. You held hoping for recovery.</h4>
+        <p>Meanwhile, TCS was at ₹3,200 and went to ₹4,000 — a 25% gain you missed. The opportunity cost of holding a loser is not just the loss you took — it's the gain you didn't make.</p>
+        <div class="result-strip rs-red">
+          <div class="rs-icon">📉</div>
+          <div><div class="rs-val">−₹1,15,000</div><div class="rs-lbl">Loss if you held from IPO to ₹650 (−64%)</div></div>
+        </div>
+        <div class="result-strip rs-green">
+          <div class="rs-icon">📈</div>
+          <div><div class="rs-val">+₹22,500</div><div class="rs-lbl">What you'd have gained in TCS with the same ₹90,000 salvaged</div></div>
+        </div>
+      </div>
+
+      <div class="lesson">
+        <div class="lesson-title">The Lesson: Your Purchase Price Is Irrelevant</div>
+        <p>The market has zero memory of what you paid. Your portfolio's past is gone. The only question is: given what this company is TODAY — is it worth holding at THIS price? If a friend offered you shares of a company at the current market price and you said "no thanks," then you should sell what you already own. Every day you hold is a new decision to BUY at that price.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scenario 2 -->
+  <div class="scenario reveal" id="s2">
+    <div class="sc-header" onclick="toggleSc('s2')">
+      <div class="sc-num">02</div>
+      <div class="sc-title-wrap">
+        <div class="sc-eyebrow">Scenario · FOMO & Overconfidence</div>
+        <div class="sc-title">Adani stocks are up 400% in 18 months. Your friend doubled his money. You feel left out.</div>
+        <div class="sc-sub">The cycle that repeats every bull market — and destroys late buyers every time</div>
+        <div class="sc-tags">
+          <span class="tag tr">FOMO</span>
+          <span class="tag ta">Herding</span>
+          <span class="tag tl">Overconfidence</span>
+        </div>
+      </div>
+      <div class="sc-chevron">▼</div>
+    </div>
+    <div class="sc-body">
+      <div class="stage">
+        <div class="stage-label">The Setup — Mid 2022</div>
+        <h4>Adani group stocks have been on a historic run. Adani Enterprises: ₹400 → ₹4,000 (10x). Your colleague Ramesh bought at ₹600 and is sitting on 6x returns. He talks about it every day at lunch.</h4>
+        <p>You feel two things: envy and urgency. Your brain screams: <em>"This is a once-in-a-decade opportunity. If I don't buy now, I'll miss it forever."</em> This is FOMO — and it is the most expensive emotion in investing.</p>
+      </div>
+
+      <div class="stage">
+        <div class="stage-label">The FOMO Decision — December 2022</div>
+        <h4>You invest ₹3 lakhs in Adani Enterprises at ₹3,800, near the peak.</h4>
+
+        <div class="wrong-box">
+          <div class="wb-header">❌ The Thought Process That Led Here</div>
+          <p style="font-size:13px;color:#c4b99a;line-height:1.7;">"It's gone up 10x already but it can go to 20x. The Adani group has government backing. Infrastructure supercycle. If even half the targets are met..." This is narrative-based investing without valuation anchor. The stock is at 80x PE with massive debt. But you're not looking at numbers — you're looking at Ramesh's gains.</p>
+        </div>
+      </div>
+
+      <div class="stage">
+        <div class="stage-label">January 2023 — The Hindenburg Report</div>
+        <h4>A short-seller publishes a damning report. Adani stocks crash 50–70% in 10 days.</h4>
+        <p>Your ₹3 lakhs is now ₹1.2 lakhs. Ramesh, who bought at ₹600, still has 2x returns despite the crash. You, who bought at the peak driven by FOMO, have lost 60%.</p>
+
+        <div class="result-strip rs-red">
+          <div class="rs-icon">💥</div>
+          <div><div class="rs-val">−₹1,80,000</div><div class="rs-lbl">Your FOMO loss in 6 weeks</div></div>
+        </div>
+      </div>
+
+      <div class="stage">
+        <div class="stage-label">The Framework to Avoid This Forever</div>
+        <h4>Before buying any stock that "everyone is talking about," run this checklist:</h4>
+
+        <div class="decision-box">
+          <div class="db-header">The Anti-FOMO Checklist</div>
+          <p style="color:#c4b99a;font-size:13px;line-height:1.9;">
+            □ Is the P/E at least 30% below its 5-year median? (valuation anchor)<br>
+            □ Can I explain the business in 2 sentences WITHOUT mentioning the stock price?<br>
+            □ If the stock dropped 30% tomorrow, would I BUY MORE? (conviction test)<br>
+            □ Am I buying because of fundamentals or because of other people's gains?<br>
+            □ Has the easy money already been made? (late cycle check)<br><br>
+            If you answer NO to even 2 of these — you are chasing, not investing.
+          </p>
+        </div>
+      </div>
+
+      <div class="lesson">
+        <div class="lesson-title">The Lesson: The Best Gains Were Made in Silence</div>
+        <p>When Ramesh is talking loudly about his gains, the trade is usually over for new buyers. The best investments are made in stocks nobody is talking about yet — in sectors that are boring, in companies that are quietly compounding. Noise is the enemy of returns. Great investors are contrarian not because they like to be different, but because consensus is almost always already priced in.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bias Reference Table -->
+  <div class="card reveal" style="margin-top:32px;">
+    <div class="card-label">Complete Bias Reference</div>
+    <div style="border: 1px solid var(--border); border-radius:4px; overflow:hidden; margin-top:12px;">
+      <div class="bias-row" style="background:var(--card2);">
+        <div style="font-family:'IBM Plex Mono',monospace;font-size:9px;color:var(--ink3);text-transform:uppercase;letter-spacing:0.1em;">Bias</div>
+        <div style="font-family:'IBM Plex Mono',monospace;font-size:9px;color:var(--ink3);text-transform:uppercase;letter-spacing:0.1em;">How it destroys you</div>
+        <div style="font-family:'IBM Plex Mono',monospace;font-size:9px;color:var(--ink3);text-transform:uppercase;letter-spacing:0.1em;">The Fix</div>
+      </div>
+      <div class="bias-row"><div class="bias-name">Loss Aversion</div><div class="bias-desc">Holding losers too long, selling winners too early. Losses feel 2× more painful than equivalent gains.</div><div class="bias-fix">Judge every position as if you were buying it fresh today at the current price.</div></div>
+      <div class="bias-row"><div class="bias-name">Confirmation Bias</div><div class="bias-desc">Only reading bullish news once you've bought. Ignoring red flags that contradict your thesis.</div><div class="bias-fix">Actively seek out the bear case. Play devil's advocate against your own position.</div></div>
+      <div class="bias-row"><div class="bias-name">Anchoring</div><div class="bias-desc">Fixating on the price you paid or a round number (₹1,000, ₹500). "I'll sell when it gets back to ₹X."</div><div class="bias-fix">Remove cost basis from your portfolio view. Evaluate only on current price vs fair value.</div></div>
+      <div class="bias-row"><div class="bias-name">Recency Bias</div><div class="bias-desc">Assuming whatever happened recently will continue. Buying tops, selling bottoms. "It's been going up for 2 years, it'll keep going."</div><div class="bias-fix">Study market cycles. Every bull market ends. Every bear market ends. Nothing goes up or down forever.</div></div>
+      <div class="bias-row"><div class="bias-name">Overconfidence</div><div class="bias-desc">After 3–4 wins, increasing position sizes drastically. Believing skill caused luck-driven gains.</div><div class="bias-fix">Track every trade with reasoning. Review whether your thesis was correct, not just whether you made money.</div></div>
+      <div class="bias-row"><div class="bias-name">Herd Mentality</div><div class="bias-desc">Buying because everyone is buying. Social proof as investment thesis. Selling in panic because everyone is selling.</div><div class="bias-fix">When everyone agrees on a trade, it's already reflected in the price. Look where nobody is looking.</div></div>
+      <div class="bias-row"><div class="bias-name">Disposition Effect</div><div class="bias-desc">Selling your winners quickly (locking in profit) and holding losers (hoping they recover). This is the exact opposite of what maximises returns.</div><div class="bias-fix">Let winners run. Use trailing stops, not profit targets, to exit winning positions.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════
+     MODULE 2 — PORTFOLIO CONSTRUCTION
+══════════════════════════════════════════════════ -->
+<section class="ch" id="m2">
+  <div class="ch-tag">Module 02</div>
+  <h2 class="ch-h"><em>Portfolio</em><br>Architecture</h2>
+  <p class="ch-lead">Most investors pick stocks randomly and call it a portfolio. A real portfolio is an engineered system — where each position plays a specific role, all positions are sized by conviction and risk, and the whole is designed to survive any market environment.</p>
+
+  <!-- Scenario 3 -->
+  <div class="scenario reveal" id="s3">
+    <div class="sc-header" onclick="toggleSc('s3')">
+      <div class="sc-num">03</div>
+      <div class="sc-title-wrap">
+        <div class="sc-eyebrow">Scenario · Building from ₹5 Lakhs</div>
+        <div class="sc-title">You have ₹5 lakhs to invest for the first time. How do you build a proper portfolio?</div>
+        <div class="sc-sub">Step-by-step construction of a balanced, risk-managed Indian equity portfolio</div>
+        <div class="sc-tags"><span class="tag tg">Portfolio</span><span class="tag tb">₹5L Capital</span><span class="tag tk">Beginner→Advanced</span></div>
+      </div>
+      <div class="sc-chevron">▼</div>
+    </div>
+    <div class="sc-body">
+      <div class="stage">
+        <div class="stage-label">Step 1 — Before Stocks: The Foundation Layer</div>
+        <h4>First, make sure your financial house is in order. Investing starts here, not at the stock screen.</h4>
+        <div class="rule r-g rule-g"><div class="rule-icon">✓</div><div>Emergency fund: 6 months of expenses in liquid funds BEFORE investing in stocks. Non-negotiable.</div></div>
+        <div class="rule rule-g"><div class="rule-icon">✓</div><div>Term life insurance if you have dependents: ₹1 Cr cover costs ~₹15,000/year.</div></div>
+        <div class="rule rule-g"><div class="rule-icon">✓</div><div>Health insurance: ₹10 lakh family floater before any equity investment.</div></div>
+        <div class="rule rule-r"><div class="rule-icon">✗</div><div>Never invest money you might need in the next 3 years in equities. Markets can stay down longer than your patience.</div></div>
+      </div>
+
+      <div class="stage">
+        <div class="stage-label">Step 2 — The 3-Bucket Structure</div>
+        <h4>Split your ₹5 lakhs into three buckets with different purposes and time horizons:</h4>
+
+        <div class="chart-box">
+          <div class="chart-box-title">Portfolio Architecture — ₹5 Lakh Model</div>
+          <svg viewBox="0 0 700 200" style="width:100%;height:180px;">
+            <!-- Bucket 1 - Foundation -->
+            <rect x="10" y="20" width="200" height="160" rx="4" fill="rgba(26,140,90,0.08)" stroke="rgba(26,140,90,0.3)" stroke-width="1.5"/>
+            <text x="110" y="48" fill="#4ecb71" font-size="10" font-family="IBM Plex Mono" text-anchor="middle" letter-spacing="2">FOUNDATION</text>
+            <text x="110" y="70" fill="#f5efe0" font-size="22" font-family="Cormorant Garamond" text-anchor="middle" font-weight="700">₹2.5L</text>
+            <text x="110" y="88" fill="#8a7d66" font-size="10" font-family="IBM Plex Mono" text-anchor="middle">50% of portfolio</text>
+            <text x="110" y="115" fill="#c4b99a" font-size="10" font-family="Barlow" text-anchor="middle">Nifty 50 Index Fund</text>
+            <text x="110" y="130" fill="#c4b99a" font-size="10" font-family="Barlow" text-anchor="middle">Nifty Next 50 Index</text>
+            <text x="110" y="145" fill="#8a7d66" font-size="9" font-family="IBM Plex Mono" text-anchor="middle">Via monthly SIP</text>
+            <text x="110" y="168" fill="#4ecb71" font-size="9" font-family="IBM Plex Mono" text-anchor="middle">RISK: LOW</text>
+
+            <!-- Bucket 2 - Growth -->
+            <rect x="230" y="20" width="220" height="160" rx="4" fill="rgba(212,160,23,0.06)" stroke="rgba(212,160,23,0.3)" stroke-width="1.5"/>
+            <text x="340" y="48" fill="#d4a017" font-size="10" font-family="IBM Plex Mono" text-anchor="middle" letter-spacing="2">GROWTH CORE</text>
+            <text x="340" y="70" fill="#f5efe0" font-size="22" font-family="Cormorant Garamond" text-anchor="middle" font-weight="700">₹2L</text>
+            <text x="340" y="88" fill="#8a7d66" font-size="10" font-family="IBM Plex Mono" text-anchor="middle">40% of portfolio</text>
+            <text x="340" y="112" fill="#c4b99a" font-size="10" font-family="Barlow" text-anchor="middle">8–10 quality stocks</text>
+            <text x="340" y="127" fill="#c4b99a" font-size="10" font-family="Barlow" text-anchor="middle">ROE &gt;15%, D/E &lt;0.5</text>
+            <text x="340" y="142" fill="#c4b99a" font-size="10" font-family="Barlow" text-anchor="middle">Max 10% per stock</text>
+            <text x="340" y="168" fill="#d4a017" font-size="9" font-family="IBM Plex Mono" text-anchor="middle">RISK: MEDIUM</text>
+
+            <!-- Bucket 3 - Satellite -->
+            <rect x="470" y="20" width="220" height="160" rx="4" fill="rgba(230,126,34,0.06)" stroke="rgba(230,126,34,0.3)" stroke-width="1.5"/>
+            <text x="580" y="48" fill="#e67e22" font-size="10" font-family="IBM Plex Mono" text-anchor="middle" letter-spacing="2">SATELLITE</text>
+            <text x="580" y="70" fill="#f5efe0" font-size="22" font-family="Cormorant Garamond" text-anchor="middle" font-weight="700">₹50K</text>
+            <text x="580" y="88" fill="#8a7d66" font-size="10" font-family="IBM Plex Mono" text-anchor="middle">10% of portfolio</text>
+            <text x="580" y="112" fill="#c4b99a" font-size="10" font-family="Barlow" text-anchor="middle">2–3 high-conviction</text>
+            <text x="580" y="127" fill="#c4b99a" font-size="10" font-family="Barlow" text-anchor="middle">midcap/thematic bets</text>
+            <text x="580" y="142" fill="#c4b99a" font-size="10" font-family="Barlow" text-anchor="middle">Can afford to lose all</text>
+            <text x="580" y="168" fill="#e67e22" font-size="9" font-family="IBM Plex Mono" text-anchor="middle">RISK: HIGH</text>
+          </svg>
+        </div>
+      </div>
+
+      <div class="stage">
+        <div class="stage-label">Step 3 — The Growth Core: Which Stocks?</div>
+        <h4>For your ₹2 lakh growth core, here's the actual sector allocation and reasoning:</h4>
+        <div style="border:1px solid var(--border);border-radius:4px;overflow:hidden;">
+          <div class="pf-row pf-head">
+            <div>Stock / Sector</div><div>Allocation</div><div>Why</div><div>Entry Zone</div><div>Stop</div>
+          </div>
+          <div class="pf-row">
+            <div><div class="pf-name">HDFCBANK / Banking</div><div class="pf-sector">Financial</div></div>
+            <div class="pf-num" style="color:#4ecb71;">₹30,000</div>
+            <div style="font-size:12px;color:var(--ink2);">Best private bank, ROE 17%, pristine NPAs</div>
+            <div class="pf-num" style="color:var(--gold);">₹1,550–1,680</div>
+            <div class="pf-num" style="color:#e05a5a;">₹1,480</div>
+          </div>
+          <div class="pf-row">
+            <div><div class="pf-name">TCS / IT Services</div><div class="pf-sector">Technology</div></div>
+            <div class="pf-num" style="color:#4ecb71;">₹25,000</div>
+            <div style="font-size:12px;color:var(--ink2);">Debt-free FCF machine, dividend, 10yr compounder</div>
+            <div class="pf-num" style="color:var(--gold);">₹3,500–3,800</div>
+            <div class="pf-num" style="color:#e05a5a;">₹3,200</div>
+          </div>
+          <div class="pf-row">
+            <div><div class="pf-name">Asian Paints / FMCG</div><div class="pf-sector">Consumer</div></div>
+            <div class="pf-num" style="color:#4ecb71;">₹20,000</div>
+            <div style="font-size:12px;color:var(--ink2);">Duopoly, pricing power, 75K dealer network</div>
+            <div class="pf-num" style="color:var(--gold);">₹2,600–2,850</div>
+            <div class="pf-num" style="color:#e05a5a;">₹2,400</div>
+          </div>
+          <div class="pf-row">
+            <div><div class="pf-name">Bajaj Finance / NBFC</div><div class="pf-sector">Financial</div></div>
+            <div class="pf-num" style="color:#4ecb71;">₹25,000</div>
+            <div style="font-size:12px;color:var(--ink2);">Best NBFC, 80M+ customers, fintech play</div>
+            <div class="pf-num" style="color:var(--gold);">₹6,200–6,800</div>
+            <div class="pf-num" style="color:#e05a5a;">₹5,800</div>
+          </div>
+          <div class="pf-row">
+            <div><div class="pf-name">L&T / Infrastructure</div><div class="pf-sector">CapEx Theme</div></div>
+            <div class="pf-num" style="color:#4ecb71;">₹20,000</div>
+            <div style="font-size:12px;color:var(--ink2);">₹10L cr govt capex, 10yr order book visibility</div>
+            <div class="pf-num" style="color:var(--gold);">₹3,000–3,300</div>
+            <div class="pf-num" style="color:#e05a5a;">₹2,750</div>
+          </div>
+          <div class="pf-row">
+            <div><div class="pf-name">Sun Pharma / Pharma</div><div class="pf-sector">Healthcare</div></div>
+            <div class="pf-num" style="color:#4ecb71;">₹20,000</div>
+            <div style="font-size:12px;color:var(--ink2);">Dominant domestic pharma, specialty US pipeline</div>
+            <div class="pf-num" style="color:var(--gold);">₹1,400–1,550</div>
+            <div class="pf-num" style="color:#e05a5a;">₹1,300</div>
+          </div>
+          <div class="pf-row">
+            <div><div class="pf-name">Titan / Consumer</div><div class="pf-sector">Premium Consumption</div></div>
+            <div class="pf-num" style="color:#4ecb71;">₹20,000</div>
+            <div style="font-size:12px;color:var(--ink2);">Premiumisation play, Tanishq, Tata trust</div>
+            <div class="pf-num" style="color:var(--gold);">₹2,900–3,100</div>
+            <div class="pf-num" style="color:#e05a5a;">₹2,700</div>
+          </div>
+          <div class="pf-row">
+            <div><div class="pf-name">Maruti / Auto</div><div class="pf-sector">Automobile</div></div>
+            <div class="pf-num" style="color:#4ecb71;">₹20,000</div>
+            <div style="font-size:12px;color:var(--ink2);">44% market share, SUV pivot, CNG dominance</div>
+            <div class="pf-num" style="color:var(--gold);">₹11,000–11,800</div>
+            <div class="pf-num" style="color:#e05a5a;">₹10,200</div>
+          </div>
+        </div>
+        <div class="callout" style="margin-top:16px;">
+          <strong>The Diversification Rule</strong>
+          8–12 stocks across 6–7 sectors is the optimal range. Below 8 = concentration risk (one bad call hurts badly). Above 15 = diworsification (you're essentially paying active management fees for index-like returns). Never put more than 10–12% in any single stock, and never more than 25–30% in any single sector.
+        </div>
+      </div>
+
+      <div class="stage">
+        <div class="stage-label">Step 4 — Deploying Capital: Don't Go All-In</div>
+        <h4>Never deploy all ₹5 lakhs at once. Use a structured deployment over 3–4 months.</h4>
+        <div class="math-box">
+          <span class="comment">// Capital Deployment Schedule</span><br><br>
+          Month 1: Deploy 40% → ₹2,00,000<br>
+          <span class="comment">// Enter core positions at current prices</span><br><br>
+          Month 2: Deploy 30% → ₹1,50,000<br>
+          <span class="comment">// Add to existing positions if prices dip 5–8%</span><br><br>
+          Month 3: Deploy 20% → ₹1,00,000<br>
+          <span class="comment">// Final top-up or new positions if opportunity arises</span><br><br>
+          Reserve: Keep 10% → ₹50,000<br>
+          <span class="comment">// For market corrections — this is your ammunition</span>
+        </div>
+        <div class="callout amber">
+          <strong>Why This Works</strong>
+          If the market drops 15% in Month 2, your Month 2 and Month 3 deployments buy at much cheaper prices, lowering your average cost. If the market keeps rising, you still own 40% from Month 1 and participate. This is rupee-cost averaging applied to direct stock investing.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scenario 4 — Rebalancing -->
+  <div class="scenario reveal" id="s4">
+    <div class="sc-header" onclick="toggleSc('s4')">
+      <div class="sc-num">04</div>
+      <div class="sc-title-wrap">
+        <div class="sc-eyebrow">Scenario · Rebalancing</div>
+        <div class="sc-title">Your Bajaj Finance has grown to 28% of your portfolio. Do you sell?</div>
+        <div class="sc-sub">The rebalancing dilemma — when a winner becomes a concentration risk</div>
+        <div class="sc-tags"><span class="tag tg">Rebalancing</span><span class="tag ta">Concentration Risk</span></div>
+      </div>
+      <div class="sc-chevron">▼</div>
+    </div>
+    <div class="sc-body">
+      <div class="stage">
+        <div class="stage-label">The Situation — 18 Months Later</div>
+        <h4>You bought Bajaj Finance at ₹6,500 with ₹25,000 (about 10% of your portfolio). It's now at ₹9,100 — a 40% gain. Your ₹25,000 is now ₹35,000. But because some other stocks are flat or down, Bajaj Finance now represents 28% of your total portfolio.</h4>
+        <p>You have a concentration problem — but also a capital gains tax implication if you sell. This is a real dilemma every successful investor faces.</p>
+      </div>
+
+      <div class="stage">
+        <div class="stage-label">The Two Approaches</div>
+        <h4>Approach A — Strict Rebalancing</h4>
+        <div class="wrong-box" style="background:rgba(41,128,185,0.06);border-color:rgba(41,128,185,0.2);">
+          <div class="wb-header" style="color:#5dade2;">APPROACH A — Mechanical Rebalancing</div>
+          <p style="font-size:13px;color:#c4b99a;line-height:1.7;">Sell enough Bajaj Finance to bring it back to 10–12% of portfolio. Use proceeds to top up underweight positions. Pros: Reduces concentration risk, forces "sell high, buy low" discipline. Cons: Triggers STCG tax (20% if held less than 1 year), breaks the compounding of a quality business.</p>
+        </div>
+
+        <h4 style="margin-top:16px;">Approach B — Conviction-Based Partial Trim</h4>
+        <div class="right-box">
+          <div class="rb-header">✓ APPROACH B — The Smarter Move</div>
+          <p style="font-size:13px;color:#c4b99a;line-height:1.7;">Trim only to 18–20% (not back to 10%). This reduces concentration risk without fully breaking the compounder. If held over 12 months, trim attracts LTCG at 12.5% instead of 20% STCG. Use the trimmed amount to start a new position in your most underweight conviction idea. Review again in 6 months. If Bajaj Finance's fundamentals deteriorate, trim further.</p>
+        </div>
+      </div>
+
+      <div class="lesson">
+        <div class="lesson-title">The Lesson: Let Your Winners Run, But Not Unchecked</div>
+        <p>The best long-term investors trim winners when concentration becomes uncomfortable, not when valuation is slightly stretched. A 20–25% position in a quality business with improving fundamentals is manageable. A 40%+ position is a single-point-of-failure risk. Trim gradually, with tax efficiency in mind, and deploy into your next best idea — not into cash.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════
+     MODULE 3 — MACRO READING
+══════════════════════════════════════════════════ -->
+<section class="ch" id="m3">
+  <div class="ch-tag">Module 03</div>
+  <h2 class="ch-h">Reading the<br><em>Macro</em> Map</h2>
+  <p class="ch-lead">Macro doesn't matter — until it does. And when it does, it matters more than anything. Understanding how interest rates, inflation, currency, and global events affect Indian equities is what separates a stock-picker from a complete investor.</p>
+
+  <!-- Scenario 5 -->
+  <div class="scenario reveal" id="s5">
+    <div class="sc-header" onclick="toggleSc('s5')">
+      <div class="sc-num">05</div>
+      <div class="sc-title-wrap">
+        <div class="sc-eyebrow">Scenario · Interest Rate Cycle</div>
+        <div class="sc-title">RBI announces a surprise 50bps rate hike. Your portfolio is 40% in NBFCs and banks. What happens and what do you do?</div>
+        <div class="sc-sub">Understanding the transmission mechanism from RBI policy to stock price</div>
+        <div class="sc-tags"><span class="tag tr">Macro Risk</span><span class="tag ta">Interest Rates</span><span class="tag tb">RBI Policy</span></div>
+      </div>
+      <div class="sc-chevron">▼</div>
+    </div>
+    <div class="sc-body">
+      <div class="stage">
+        <div class="stage-label">Immediate Impact — Day 1 to Week 2</div>
+        <h4>Rate hike announcement: Nifty Bank falls 3–4% intraday. Bajaj Finance falls 5%. Housing finance companies (HDFC Ltd, LIC HF) fall 6%+.</h4>
+        <p>Why? Higher interest rates mean: (1) Cost of funds rises for NBFCs → margin compression, (2) Loan demand may slow as EMIs become expensive, (3) Existing fixed-rate loan books lose value, (4) Discount rate rises → DCF valuations fall → P/E multiples compress.</p>
+
+        <div class="chart-box">
+          <div class="chart-box-title">Rate Hike Impact on Different Sectors</div>
+          <svg viewBox="0 0 700 180" style="width:100%;height:160px;">
+            <!-- Bars -->
+            <!-- NBFCs -->
+            <rect x="30" y="80" width="60" height="60" fill="rgba(192,57,43,0.6)" rx="2"/>
+            <text x="60" y="75" fill="#e05a5a" font-size="10" font-family="IBM Plex Mono" text-anchor="middle">−6%</text>
+            <text x="60" y="155" fill="#8a7d66" font-size="9" font-family="IBM Plex Mono" text-anchor="middle">NBFCs</text>
+
+            <!-- Banks -->
+            <rect x="120" y="90" width="60" height="50" fill="rgba(192,57,43,0.5)" rx="2"/>
+            <text x="150" y="85" fill="#e05a5a" font-size="10" font-family="IBM Plex Mono" text-anchor="middle">−4%</text>
+            <text x="150" y="155" fill="#8a7d66" font-size="9" font-family="IBM Plex Mono" text-anchor="middle">Banks</text>
+
+            <!-- Real estate -->
+            <rect x="210" y="70" width="60" height="70" fill="rgba(192,57,43,0.7)" rx="2"/>
+            <text x="240" y="65" fill="#e05a5a" font-size="10" font-family="IBM Plex Mono" text-anchor="middle">−7%</text>
+            <text x="240" y="155" fill="#8a7d66" font-size="9" font-family="IBM Plex Mono" text-anchor="middle">Realty</text>
+
+            <!-- IT -->
+            <rect x="300" y="100" width="60" height="40" fill="rgba(192,57,43,0.35)" rx="2"/>
+            <text x="330" y="95" fill="#e67e22" font-size="10" font-family="IBM Plex Mono" text-anchor="middle">−2%</text>
+            <text x="330" y="155" fill="#8a7d66" font-size="9" font-family="IBM Plex Mono" text-anchor="middle">IT</text>
+
+            <!-- FMCG -->
+            <rect x="390" y="110" width="60" height="30" fill="rgba(192,57,43,0.25)" rx="2"/>
+            <text x="420" y="105" fill="#e67e22" font-size="10" font-family="IBM Plex Mono" text-anchor="middle">−1%</text>
+            <text x="420" y="155" fill="#8a7d66" font-size="9" font-family="IBM Plex Mono" text-anchor="middle">FMCG</text>
+
+            <!-- Commodities -->
+            <rect x="480" y="95" width="60" height="45" fill="rgba(26,140,90,0.4)" rx="2"/>
+            <text x="510" y="90" fill="#4ecb71" font-size="10" font-family="IBM Plex Mono" text-anchor="middle">+3%</text>
+            <text x="510" y="155" fill="#8a7d66" font-size="9" font-family="IBM Plex Mono" text-anchor="middle">Metals</text>
+
+            <!-- PSU Banks -->
+            <rect x="570" y="115" width="60" height="25" fill="rgba(26,140,90,0.3)" rx="2"/>
+            <text x="600" y="110" fill="#4ecb71" font-size="10" font-family="IBM Plex Mono" text-anchor="middle">+1%</text>
+            <text x="600" y="155" fill="#8a7d66" font-size="9" font-family="IBM Plex Mono" text-anchor="middle">PSU Banks</text>
+
+            <!-- Zero line -->
+            <line x1="0" y1="140" x2="700" y2="140" stroke="var(--border2)" stroke-width="1" stroke-dasharray="4,3"/>
+            <text x="5" y="138" fill="#8a7d66" font-size="8" font-family="IBM Plex Mono">0%</text>
+          </svg>
+        </div>
+      </div>
+
+      <div class="stage">
+        <div class="stage-label">What You Should Do — Sector Rotation Map</div>
+        <h4>Rate hike cycles have predictable sector rotation patterns. Here's your playbook:</h4>
+
+        <div class="grid-2" style="margin-top:12px;">
+          <div class="wrong-box">
+            <div class="wb-header">✗ Reduce Exposure</div>
+            <p style="font-size:13px;color:#c4b99a;line-height:1.8;">
+              NBFCs with floating rate borrowings (cost of funds rises faster)<br>
+              Real estate developers (demand falls as EMIs rise)<br>
+              Long-duration debt funds (NAV falls with rising rates)<br>
+              High P/E growth stocks (DCF value compressed by higher discount rate)
+            </p>
+          </div>
+          <div class="right-box">
+            <div class="rb-header">✓ Increase Exposure</div>
+            <p style="font-size:13px;color:#c4b99a;line-height:1.8;">
+              PSU banks with CASA deposits (pass costs to borrowers faster)<br>
+              Commodity companies (commodities priced in USD, benefit from inflation)<br>
+              IT exporters (rupee weakens in rate hike environment → higher INR earnings)<br>
+              Dividend yield stocks (relatively more attractive vs rising FD rates)
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="lesson">
+        <div class="lesson-title">The Rate Cycle Full Map</div>
+        <p><strong style="color:var(--gold);">Rate Hiking Cycle:</strong> Sell NBFCs, HFCs, realty. Buy metals, IT, PSU banks. Nifty typically corrects 10–15% during the first 2–3 rate hikes, then stabilises.<br><br>
+        <strong style="color:var(--gold);">Rate Pause:</strong> Markets rally. All sectors participate. Best time to be fully invested.<br><br>
+        <strong style="color:var(--gold);">Rate Cutting Cycle:</strong> Buy NBFCs, HFCs, realty, consumption. These are the biggest beneficiaries as cost of funds falls and demand picks up. This cycle is where Bajaj Finance and housing finance companies made the most explosive moves historically.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scenario 6 — FII selling -->
+  <div class="scenario reveal" id="s6">
+    <div class="sc-header" onclick="toggleSc('s6')">
+      <div class="sc-num">06</div>
+      <div class="sc-title-wrap">
+        <div class="sc-eyebrow">Scenario · FII Exodus</div>
+        <div class="sc-title">FIIs sell ₹50,000 crore in 3 weeks. Nifty drops 12%. Every news channel screams crisis. What do you do?</div>
+        <div class="sc-sub">The most important scenario in Indian investing — and the most mishandled one</div>
+        <div class="sc-tags"><span class="tag tr">FII Outflows</span><span class="tag ta">Market Crash</span><span class="tag tg">Opportunity</span></div>
+      </div>
+      <div class="sc-chevron">▼</div>
+    </div>
+    <div class="sc-body">
+      <div class="stage">
+        <div class="stage-label">Understanding Why FIIs Sell</div>
+        <h4>FIIs don't sell because India is a bad country or because your stocks are bad businesses. They sell for reasons that have nothing to do with you.</h4>
+        <div class="grid-3" style="margin-top:12px;">
+          <div class="card"><div class="card-label">Reason 1</div><h3>US Fed Hikes</h3><p>Rising US rates make US treasuries more attractive (risk-free 5% yield). FIIs pull money from all emerging markets — India, Brazil, South Korea — to park in safer US assets. Nothing India-specific.</p></div>
+          <div class="card"><div class="card-label">Reason 2</div><h3>Dollar Strengthening</h3><p>When DXY (Dollar Index) rises, all EM currencies weaken. FIIs get double-hit: stock loss + currency loss on INR-denominated assets. They reduce EM exposure mechanically.</p></div>
+          <div class="card"><div class="card-label">Reason 3</div><h3>Global Risk-Off</h3><p>Geopolitical events (Russia-Ukraine, China tensions), banking crises (SVB 2023), pandemic fears — cause global funds to reduce ALL risky assets, including Indian equities.</p></div>
+        </div>
+      </div>
+
+      <div class="stage">
+        <div class="stage-label">The Historical Pattern — Your Proof</div>
+        <h4>Every single FII-led selloff in India since 2008 has been completely reversed within 12–24 months. This is not hope — it's data.</h4>
+        <div class="timeline">
+          <div class="tl-item">
+            <div class="tl-date">2008 — Global Financial Crisis</div>
+            <h4>FIIs sold ₹53,000 Cr. Nifty crashed 60% (21,000 → 7,697).</h4>
+            <p>India's GDP kept growing at 6%+. Recovery: Nifty hit new all-time highs by 2010. +170% from bottom in 2 years.</p>
+          </div>
+          <div class="tl-item">
+            <div class="tl-date">2013 — Taper Tantrum</div>
+            <h4>US Fed announced tapering QE. FIIs pulled ₹44,000 Cr. Nifty fell 18%.</h4>
+            <p>India's economy and corporate earnings were unaffected. Recovery complete in 9 months.</p>
+          </div>
+          <div class="tl-item">
+            <div class="tl-date">2020 — COVID Crash</div>
+            <h4>FIIs sold ₹65,816 Cr in March alone. Nifty crashed 38% in 40 days.</h4>
+            <p>The fastest recovery in history. Nifty hit new all-time highs by November 2020 — just 8 months later.</p>
+          </div>
+          <div class="tl-item">
+            <div class="tl-date">2022 — Fed Rate Hike Cycle</div>
+            <h4>FIIs sold a record ₹3,00,000 Cr over 10 months. Nifty fell 18%.</h4>
+            <p>DII (mutual funds) bought ₹2,50,000 Cr absorbing the blow. Nifty recovered and hit new highs by Dec 2022.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="stage">
+        <div class="stage-label">The Exact Playbook During FII Selling</div>
+        <div class="decision-box">
+          <div class="db-header">What to Do When FIIs Are Panic-Selling</div>
+          <p style="color:#c4b99a;font-size:13px;line-height:1.9;">
+            <strong style="color:var(--gold);">Week 1–2 (Selling accelerating):</strong> Do nothing. Don't sell in panic. Check if your stocks' fundamentals changed — did the business get worse? If not, the price drop is artificial.<br><br>
+            <strong style="color:var(--gold);">Week 2–4 (VIX above 22):</strong> Start deploying your reserve cash (the 10% you kept). Begin SIP top-ups. Buy your highest-conviction names in small tranches.<br><br>
+            <strong style="color:var(--gold);">If Nifty falls 15%+:</strong> Deploy aggressively. Deploy another tranche. This is historically a strong buy zone in India's structural uptrend.<br><br>
+            <strong style="color:var(--gold);">Never:</strong> Sell quality holdings just because FIIs are selling. You're giving FIIs your quality Indian stocks at a discount. They will buy them back later at higher prices.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════
+     MODULE 4 — ADVANCED CONCEPTS
+══════════════════════════════════════════════════ -->
+<section class="ch" id="m4">
+  <div class="ch-tag">Module 04</div>
+  <h2 class="ch-h">Advanced<br><em>Concepts</em></h2>
+  <p class="ch-lead">These are the concepts that professional fund managers and seasoned investors use — and that most retail investors never learn. Master these and you're operating at a completely different level.</p>
+
+  <!-- Scenario 7 — DCF -->
+  <div class="scenario reveal" id="s7">
+    <div class="sc-header" onclick="toggleSc('s7')">
+      <div class="sc-num">07</div>
+      <div class="sc-title-wrap">
+        <div class="sc-eyebrow">Scenario · Valuing a Business (DCF)</div>
+        <div class="sc-title">Everyone says TCS is "expensive" at 28x P/E. How do you find out what it's actually worth?</div>
+        <div class="sc-sub">Building a simple DCF model from scratch — the way analysts actually value businesses</div>
+        <div class="sc-tags"><span class="tag tk">DCF Valuation</span><span class="tag tb">Advanced</span></div>
+      </div>
+      <div class="sc-chevron">▼</div>
+    </div>
+    <div class="sc-body">
+      <div class="stage">
+        <div class="stage-label">What is a DCF?</div>
+        <h4>DCF = Discounted Cash Flow. A business is worth the sum of all future cash flows it will generate, discounted back to today's value.</h4>
+        <p>The logic is simple: ₹100 today is worth more than ₹100 next year (inflation, opportunity cost). So future cash flows need to be "discounted" back to present value. The formula: <strong>Value = FCF / (Discount Rate − Growth Rate)</strong> in its simplest form.</p>
+      </div>
+
+      <div class="stage">
+        <div class="stage-label">TCS DCF — Step by Step</div>
+
+        <div class="math-box">
+          <span class="comment">// TCS Simple DCF Model — FY2024 Inputs</span><br><br>
+          Current FCF (FY24):     ₹45,000 Cr<br>
+          <span class="comment">// Free Cash Flow = CFO − Capex</span><br><br>
+          Growth Rate (Phase 1):  12% per year<br>
+          <span class="comment">// Conservative IT sector growth estimate</span><br><br>
+          Growth Rate (Phase 2):  6% (Terminal, years 6–10)<br>
+          <span class="comment">// Mature business slowing to GDP-level growth</span><br><br>
+          Discount Rate (WACC):   12%<br>
+          <span class="comment">// Risk-free rate (7%) + equity risk premium (5%)</span><br><br>
+          Terminal Growth Rate:   5%<br>
+          <span class="comment">// India's long-run nominal GDP growth</span>
+        </div>
+
+        <div class="math-box">
+          <span class="comment">// Year-by-Year FCF Projection</span><br><br>
+          Year 1: ₹45,000 × 1.12 = ₹50,400 Cr<br>
+          Year 2: ₹50,400 × 1.12 = ₹56,448 Cr<br>
+          Year 3: ₹56,448 × 1.12 = ₹63,222 Cr<br>
+          Year 4: ₹63,222 × 1.12 = ₹70,808 Cr<br>
+          Year 5: ₹70,808 × 1.12 = ₹79,305 Cr<br><br>
+          <span class="comment">// Terminal Value = FCF Year 5 × (1+g) / (WACC − g)</span><br>
+          Terminal Value: ₹79,305 × 1.05 / (0.12 − 0.05)<br>
+                        = ₹83,270 / 0.07 = ₹11,90,000 Cr<br><br>
+          <span class="comment">// Intrinsic Value = PV of all FCFs + PV of Terminal Value</span><br>
+          Intrinsic Value: ~₹15,00,000 Cr<br>
+          Shares Outstanding: 365 Cr<br>
+          Intrinsic Value Per Share: ₹4,100
+        </div>
+
+        <div class="result-strip rs-green">
+          <div class="rs-icon">🎯</div>
+          <div>
+            <div class="rs-val">₹4,100</div>
+            <div class="rs-lbl">Estimated intrinsic value vs. ~₹3,800 market price = 8% undervalued. "Expensive" is a myth.</div>
+          </div>
+        </div>
+
+        <div class="callout amber">
+          <strong>The Key Insight</strong>
+          A company at 28x P/E that grows FCF at 12% per year is NOT expensive — it's reasonably priced for its quality. "Expensive" and "cheap" are meaningless without a DCF or growth-adjusted valuation. This is why P/E alone is an incomplete metric. Always pair P/E with growth rate (PEG) and FCF yield.
+        </div>
+      </div>
+
+      <div class="lesson">
+        <div class="lesson-title">The Lesson: Price vs Value are Different Things</div>
+        <p>A stock's PRICE is what you pay. Its VALUE is what you get. The gap between them is your margin of safety. Great investors don't predict stock prices — they calculate business values and wait for the market to offer prices below those values. The rest is just patience.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scenario 8 — Turnaround -->
+  <div class="scenario reveal" id="s8">
+    <div class="sc-header" onclick="toggleSc('s8')">
+      <div class="sc-num">08</div>
+      <div class="sc-title-wrap">
+        <div class="sc-eyebrow">Scenario · Turnaround Investing</div>
+        <div class="sc-title">SBI was a "bad bank" with massive NPAs in 2016. Should you have bought? How do you spot turnarounds?</div>
+        <div class="sc-sub">How to identify businesses recovering from distress before the market prices in the recovery</div>
+        <div class="sc-tags"><span class="tag tg">Turnaround</span><span class="tag ta">Deep Value</span><span class="tag tk">PSU Banks</span></div>
+      </div>
+      <div class="sc-chevron">▼</div>
+    </div>
+    <div class="sc-body">
+      <div class="stage">
+        <div class="stage-label">The Setup — SBI in 2016–2018</div>
+        <h4>SBI stock: ₹150–200. P/B ratio: 0.7x (below book value). NPAs: 9.98% of loans. Media coverage: "SBI is drowning in bad loans." Analyst consensus: AVOID.</h4>
+        <p>Meanwhile, a small group of investors was quietly accumulating. They saw something the crowd didn't. They saw a turnaround in progress.</p>
+      </div>
+
+      <div class="stage">
+        <div class="stage-label">The 5 Signals of a Genuine Turnaround</div>
+        <div class="grid-2" style="margin-top:8px;">
+          <div class="card"><div class="card-label">Signal 1 — New Management</div><h3>Leadership Change</h3><p>SBI appointed Rajnish Kumar as Chairman in 2017 — known for tough NPA resolution. New management with a credible track record of fixing problems is Signal 1 of a turnaround.</p></div>
+          <div class="card"><div class="card-label">Signal 2 — NPA Recognition</div><h3>Cleaning the Books</h3><p>Rising NPAs that are being RECOGNISED (provisioned for) are actually a positive sign — management is being honest. Banks hide NPAs when in trouble; they recognise them when cleaning up.</p></div>
+          <div class="card"><div class="card-label">Signal 3 — IBC Tailwind</div><h3>External Catalyst</h3><p>Insolvency and Bankruptcy Code (IBC) 2016 gave banks the power to recover from large corporate defaulters. Structural change that directly benefited SBI's recovery prospects.</p></div>
+          <div class="card"><div class="card-label">Signal 4 — P/B Below 1</div><h3>Valuation Floor</h3><p>Buying a fundamentally sound institution (government-backed, too-big-to-fail) at below book value provides a hard floor. The downside is limited; the upside is the recovery to 1.5–2x P/B.</p></div>
+        </div>
+
+        <div class="chart-box" style="margin-top:16px;">
+          <div class="chart-box-title">SBI Turnaround — Price & NPA Journey</div>
+          <svg viewBox="0 0 700 180" style="width:100%;height:160px;">
+            <defs>
+              <linearGradient id="sbiGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#1a8c5a" stop-opacity="0.3"/>
+                <stop offset="100%" stop-color="#1a8c5a" stop-opacity="0"/>
+              </linearGradient>
+            </defs>
+            <!-- NPA line (falling) -->
+            <path d="M50,30 L150,35 L250,55 L350,80 L450,100 L550,115 L650,120" fill="none" stroke="#e05a5a" stroke-width="2" stroke-dasharray="5,3"/>
+            <text x="660" y="123" fill="#e05a5a" font-size="8" font-family="IBM Plex Mono">NPA %</text>
+
+            <!-- Stock price (rising) -->
+            <path d="M50,150 L100,148 L150,145 L200,140 L250,130 L300,118 L350,100 L400,80 L450,60 L500,45 L550,35 L600,28 L650,20" fill="url(#sbiGrad)" stroke="#4ecb71" stroke-width="2.5"/>
+            <text x="655" y="22" fill="#4ecb71" font-size="8" font-family="IBM Plex Mono">Price</text>
+
+            <!-- Annotations -->
+            <circle cx="50" cy="150" r="4" fill="var(--gold)"/>
+            <text x="10" y="165" fill="var(--gold)" font-size="8" font-family="IBM Plex Mono">₹150</text>
+            <text x="10" y="175" fill="var(--gold)" font-size="8" font-family="IBM Plex Mono">2016</text>
+
+            <circle cx="350" cy="100" r="4" fill="var(--gold)"/>
+            <text x="325" y="93" fill="var(--gold)" font-size="8" font-family="IBM Plex Mono">IBC kicks in</text>
+
+            <circle cx="650" cy="20" r="4" fill="#4ecb71"/>
+            <text x="605" y="15" fill="#4ecb71" font-size="8" font-family="IBM Plex Mono">₹630+ (2024)</text>
+
+            <!-- Zero line -->
+            <line x1="30" y1="155" x2="680" y2="155" stroke="var(--border2)" stroke-width="1" stroke-dasharray="3,3" opacity="0.5"/>
+          </svg>
+        </div>
+        <div class="result-strip rs-green">
+          <div class="rs-icon">📈</div>
+          <div><div class="rs-val">+320%</div><div class="rs-lbl">SBI return from ₹150 (2016) to ₹630+ (2024). Bought at the depths of NPA crisis.</div></div>
+        </div>
+      </div>
+
+      <div class="lesson">
+        <div class="lesson-title">The Turnaround Formula</div>
+        <p>Great turnaround investments have three elements: (1) A structurally sound business that hit a temporary problem (not a permanently broken model), (2) New management or external catalyst that addresses the root cause, (3) Valuation that already prices in worst-case scenario (P/B below 1, or trough P/E). When all three align — and the media is still screaming "avoid" — that's when the best turnaround entries are made.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════
+     MODULE 5 — TRADING MISTAKES
+══════════════════════════════════════════════════ -->
+<section class="ch" id="m5">
+  <div class="ch-tag">Module 05</div>
+  <h2 class="ch-h">The <em>18 Mistakes</em><br>That Cost Fortunes</h2>
+  <p class="ch-lead">These are not theoretical mistakes. They are the actual patterns that cause 90% of retail investors to underperform the index. Each one has a scenario, a cause, and a permanent fix.</p>
+
+  <div class="grid-3 reveal">
+    <div class="card"><div class="card-label" style="color:var(--crimson);">Mistake 01</div><h3>Averaging Down into Losers</h3><p>"I'll buy more at ₹80, now my average is ₹95." This only works if the business is sound and the drop is market-wide. If the stock is falling due to fundamental deterioration — averaging down turns a bad investment into a catastrophic one.</p><div class="callout red" style="margin-top:12px;font-size:12px;"><strong>Fix</strong>Only average down if: (1) Thesis unchanged, (2) Broader market is also down, (3) You'd have bought this as a new position at this price.</div></div>
+    <div class="card"><div class="card-label" style="color:var(--crimson);">Mistake 02</div><h3>Trading Tips from WhatsApp</h3><p>"My friend in a Telegram group got a 'sure shot' tip on XYZ stock. It's going to double in 2 weeks." This is how most small-cap operator scams work. You are the exit liquidity for someone else's pump.</p><div class="callout red" style="margin-top:12px;font-size:12px;"><strong>Fix</strong>If you can't find the company's annual report, management team, and a clear business thesis in 30 minutes — don't buy it. Ever.</div></div>
+    <div class="card"><div class="card-label" style="color:var(--crimson);">Mistake 03</div><h3>Over-Trading Your Portfolio</h3><p>Buying and selling stocks every week based on news and emotions. Each trade costs brokerage + STT + tax. A 40% annual return becomes 25% after frequent trading costs and short-term capital gains tax.</p><div class="callout red" style="margin-top:12px;font-size:12px;"><strong>Fix</strong>Track your actual P/L after all taxes and brokerage. Most active traders discover they'd have been better off buying an index fund.</div></div>
+    <div class="card"><div class="card-label" style="color:var(--amber);">Mistake 04</div><h3>Confusing a Good Company with a Good Stock</h3><p>"Reliance is India's best company, I'll buy at any price." A great company at an outrageous valuation can be a terrible investment. Reliance at ₹3,000 in 2022 gave 0% return for 2 years despite excellent business.</p><div class="callout amber" style="margin-top:12px;font-size:12px;"><strong>Fix</strong>Always check the entry price relative to fair value. Even world-class businesses need a margin of safety.</div></div>
+    <div class="card"><div class="card-label" style="color:var(--amber);">Mistake 05</div><h3>Ignoring Promoter Red Flags</h3><p>Buying a stock with high pledging, frequent related party transactions, and management that gives vague answers on concalls — and hoping the business will save you. In India, management quality is more important than financial ratios.</p><div class="callout amber" style="margin-top:12px;font-size:12px;"><strong>Fix</strong>Read the last 3 annual reports. If promoter pledging is high or rising, pass regardless of how cheap the stock looks.</div></div>
+    <div class="card"><div class="card-label" style="color:var(--amber);">Mistake 06</div><h3>Selling too Early on Good Businesses</h3><p>"I made 40%, that's enough." You sell Asian Paints at +40% in year 1. It goes on to give 20x over 10 years. The best returns in markets come from doing nothing — holding quality businesses through volatility.</p><div class="callout amber" style="margin-top:12px;font-size:12px;"><strong>Fix</strong>Sell on thesis change or extreme overvaluation — not on price targets. Good businesses compound; let them.</div></div>
+  </div>
+
+  <!-- The Grand Compounding Scenario -->
+  <div class="scenario reveal" id="s9" style="margin-top:32px;">
+    <div class="sc-header" onclick="toggleSc('s9')">
+      <div class="sc-num">09</div>
+      <div class="sc-title-wrap">
+        <div class="sc-eyebrow">Final Scenario · The Power of Doing Almost Nothing</div>
+        <div class="sc-title">Rahul and Priya both invest ₹10 lakhs in 2014. Rahul trades actively. Priya buys quality and holds. 10 years later, who wins?</div>
+        <div class="sc-sub">The most important scenario in this entire guide — compounding vs. activity</div>
+        <div class="sc-tags"><span class="tag tg">Compounding</span><span class="tag tk">10-Year Study</span></div>
+      </div>
+      <div class="sc-chevron">▼</div>
+    </div>
+    <div class="sc-body">
+      <div class="stage">
+        <div class="stage-label">Rahul — The Active Trader</div>
+        <h4>Rahul is smart, engaged, and reads every article. He trades 40–50 times per year, reacting to every market event.</h4>
+        <div class="math-box">
+          Starting capital:       ₹10,00,000<br>
+          Gross returns (yr avg): 18% (he's actually good)<br>
+          Trading costs (STT, brokerage, slippage): −2.5%/yr<br>
+          STCG tax (20% on frequent gains): −3%/yr<br>
+          Net effective return:   12.5% per year<br><br>
+          <span class="comment">// ₹10L × (1.125)^10 = ₹32,47,000</span>
+        </div>
+        <div class="result-strip rs-amber">
+          <div class="rs-icon">📊</div>
+          <div><div class="rs-val">₹32.5L</div><div class="rs-lbl">Rahul's portfolio after 10 years — after costs and taxes</div></div>
+        </div>
+      </div>
+
+      <div class="stage">
+        <div class="stage-label">Priya — The Patient Investor</div>
+        <h4>Priya buys 8 quality Indian stocks (TCS, HDFC Bank, Asian Paints, Bajaj Finance, Titan, Maruti, Sun Pharma, L&T). She reviews quarterly and does nothing else.</h4>
+        <div class="math-box">
+          Starting capital:       ₹10,00,000<br>
+          Gross returns (yr avg): 18% (same as Rahul's picks)<br>
+          Trading costs:          −0.1%/yr (barely any trades)<br>
+          LTCG tax (12.5% only on realized gains): −0.5%/yr<br>
+          Net effective return:   17.4% per year<br><br>
+          <span class="comment">// ₹10L × (1.174)^10 = ₹50,15,000</span>
+        </div>
+        <div class="result-strip rs-green">
+          <div class="rs-icon">🏆</div>
+          <div><div class="rs-val">₹50.2L</div><div class="rs-lbl">Priya's portfolio after 10 years — with the same stock picks, different behavior</div></div>
+        </div>
+      </div>
+
+      <div class="stage">
+        <div class="stage-label">The Verdict</div>
+        <div class="result-strip rs-green">
+          <div class="rs-icon">💡</div>
+          <div>
+            <div class="rs-val">₹17.7L</div>
+            <div class="rs-lbl">Extra wealth Priya created over Rahul — solely by being less active. Same stocks, different behavior.</div>
+          </div>
+        </div>
+        <div class="callout green" style="margin-top:16px;">
+          <strong>The Final Lesson — The One That Matters Most</strong>
+          The Indian stock market has made 15–18% CAGR returns over 20-year periods. The average Indian retail investor has made 6–8% — half of what the market gave freely. The gap is entirely behavioral. Transaction costs, taxes, wrong timing, and emotional selling consumed the rest. Your greatest investing skill is not stock picking. It is controlling yourself.
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════
+     MODULE 6 — THE COMPLETE CHECKLIST
+══════════════════════════════════════════════════ -->
+<section class="ch" id="m6" style="background:var(--surface);">
+  <div class="ch-tag">Module 06 — Final</div>
+  <h2 class="ch-h">Your Complete<br><em>Investor's</em> Constitution</h2>
+  <p class="ch-lead">These are the laws. Not suggestions. Not guidelines. Laws. Violating these will cost you money. Following them will make you wealthy over time.</p>
+
+  <div class="reveal" style="display:grid;grid-template-columns:1fr 1fr;gap:20px;">
+    <div>
+      <div style="font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:0.2em;text-transform:uppercase;color:var(--emerald);margin-bottom:16px;">The Laws of Long-Term Investing</div>
+      <div class="rule rule-g"><div class="rule-icon">I</div><div><strong style="color:var(--ink);">Only invest money you won't need for 5+ years.</strong> Equities reward patience and punish urgency.</div></div>
+      <div class="rule rule-g"><div class="rule-icon">II</div><div><strong style="color:var(--ink);">Never invest in a business you can't explain simply.</strong> Complexity is not sophistication.</div></div>
+      <div class="rule rule-g"><div class="rule-icon">III</div><div><strong style="color:var(--ink);">Promoter integrity is non-negotiable.</strong> A crooked management will find a way to cheat you regardless of the numbers.</div></div>
+      <div class="rule rule-g"><div class="rule-icon">IV</div><div><strong style="color:var(--ink);">Buy quality at fair prices.</strong> Overpaying for quality is as bad as buying mediocrity cheaply.</div></div>
+      <div class="rule rule-g"><div class="rule-icon">V</div><div><strong style="color:var(--ink);">Diversify across sectors, not randomly.</strong> 8–12 stocks across 6+ sectors. Never &gt;12% in one stock.</div></div>
+      <div class="rule rule-g"><div class="rule-icon">VI</div><div><strong style="color:var(--ink);">Market corrections are gifts.</strong> Every crash in India's history has been followed by a new all-time high. Volatility is the price of equity returns.</div></div>
+      <div class="rule rule-g"><div class="rule-icon">VII</div><div><strong style="color:var(--ink);">Review quarterly. Change rarely.</strong> Good businesses don't need monthly intervention. Trust your thesis.</div></div>
+    </div>
+    <div>
+      <div style="font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:0.2em;text-transform:uppercase;color:var(--crimson);margin-bottom:16px;">The Laws of Risk Management</div>
+      <div class="rule rule-r"><div class="rule-icon">VIII</div><div><strong style="color:var(--ink);">Define your stop loss before entering.</strong> Every single time. No exception.</div></div>
+      <div class="rule rule-r"><div class="rule-icon">IX</div><div><strong style="color:var(--ink);">Never risk more than 1–2% of capital on one position's initial stop.</strong> Sizing is survival.</div></div>
+      <div class="rule rule-r"><div class="rule-icon">X</div><div><strong style="color:var(--ink);">Cut losses fast. Let winners run.</strong> The entire edge of long-term investing is in this sentence.</div></div>
+      <div class="rule rule-r"><div class="rule-icon">XI</div><div><strong style="color:var(--ink);">Never average down into a broken thesis.</strong> Only add when the thesis is intact and the drop is market-wide.</div></div>
+      <div class="rule rule-r"><div class="rule-icon">XII</div><div><strong style="color:var(--ink);">Keep a 10% cash reserve always.</strong> Not for fear — for opportunity. Crashes happen. Be ready to deploy.</div></div>
+      <div class="rule rule-r"><div class="rule-icon">XIII</div><div><strong style="color:var(--ink);">Track taxes as a cost of your strategy.</strong> The difference between 17% and 12% net return over 10 years is enormous.</div></div>
+      <div class="rule rule-r"><div class="rule-icon">XIV</div><div><strong style="color:var(--ink);">Your emotion is your greatest risk.</strong> Not the market. Not the economy. You. Build rules that remove decision-making from emotional states.</div></div>
+    </div>
+  </div>
+
+  <div class="reveal" style="margin-top:48px;background:var(--card);border:1px solid var(--border2);border-radius:8px;padding:40px;text-align:center;position:relative;overflow:hidden;">
+    <div style="position:absolute;inset:0;background:radial-gradient(ellipse at 50% 0%,rgba(212,160,23,0.06),transparent 60%);pointer-events:none;"></div>
+    <div style="font-family:'Cormorant Garamond',serif;font-size:48px;font-weight:300;color:var(--gold);line-height:1.2;max-width:700px;margin:0 auto;font-style:italic;">"The stock market is a device for transferring money from the impatient to the patient."</div>
+    <div style="font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--ink3);margin-top:20px;letter-spacing:0.1em;">— Warren Buffett</div>
+    <div style="margin-top:32px;font-size:15px;color:var(--ink2);max-width:600px;margin:24px auto 0;line-height:1.7;">You have now completed all five volumes of this education. You know more about investing than 95% of the participants in this market. The question is not what you know — it is what you do with it.</div>
+  </div>
+</section>
+
+<footer>
+  <h3>Your Education Is Complete.</h3>
+  <p style="margin-top:8px;">Five volumes. Markets, Screener, Tools, Technical Analysis, and Scenarios. The rest is experience.</p>
+  <div style="margin-top:32px;font-family:'IBM Plex Mono',monospace;font-size:10px;color:var(--ink3);letter-spacing:0.15em;">For educational purposes only · Not financial advice · SEBI-registered advisor for personal guidance</div>
+</footer>
+
+<script>
+function toggleSc(id) {
+  const sc = document.getElementById(id);
+  sc.classList.toggle('open');
+}
+
+// Intersection observer
+const obs = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if(e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); }
+  });
+}, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
+document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+
+// Auto-open first scenario
+document.getElementById('s1').classList.add('open');
+</script>
+</body>
+</html>
